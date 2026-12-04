@@ -50,10 +50,16 @@ export function resolvePageMeta(meta: PageMeta): ResolvedPageMeta {
 /** Next.js Metadata for a page from its PageMeta. */
 export function pageMetadata(
   meta: PageMeta,
-  { siteUrl, canonical, type = 'website', imageAlt }: { siteUrl: string; canonical: string; type?: 'website' | 'profile'; imageAlt?: string },
+  {
+    siteUrl,
+    canonical,
+    type = 'website',
+    imageAlt,
+    imagePath = '/opengraph-image',
+  }: { siteUrl: string; canonical: string; type?: 'website' | 'profile' | 'article'; imageAlt?: string; imagePath?: string },
 ): Metadata {
   const m = resolvePageMeta(meta);
-  const images = [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: imageAlt || m.ogTitle }];
+  const images = [{ url: `${siteUrl}${imagePath}`, width: 1200, height: 630, alt: imageAlt || m.ogTitle }];
   return {
     metadataBase: new URL(siteUrl),
     title: { absolute: m.seoTitle },
