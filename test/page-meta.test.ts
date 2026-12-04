@@ -10,13 +10,22 @@ import {
   type PageMeta,
 } from '../src/lib/page-meta';
 import { GRAPHIC_DESIGN, VIDEO_EDITING, WEB_DEVELOPMENT } from '../src/lib/creative-services';
+import { RESEARCH, RESEARCH_INDEX_META } from '../src/lib/research';
 
 const ALL: Array<[string, PageMeta]> = [
   ['home', HOME_META],
   ['blogs', BLOG_META],
   ['privacy', PRIVACY_META],
   ...Object.entries(SERVICE_META),
+  ['research', RESEARCH_INDEX_META],
+  ...RESEARCH.map((s): [string, PageMeta] => [s.slug, s.meta]),
 ];
+
+describe('research studies', () => {
+  it('publish no results until they are measured', () => {
+    for (const s of RESEARCH) if (s.status === 'Planned') expect(s.results).toEqual([]);
+  });
+});
 
 describe('page meta: 4 titles + 4 descriptions with fallbacks', () => {
   it.each(ALL)('%s fits search and social limits', (_, meta) => {
