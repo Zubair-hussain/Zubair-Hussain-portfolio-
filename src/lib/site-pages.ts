@@ -7,7 +7,7 @@ export interface SitePage {
   path: string;
   title: string;
   description: string;
-  section: 'Main' | 'Services' | 'Writing' | 'Contact' | 'Legal';
+  section: 'Main' | 'Services' | 'Writing' | 'Research' | 'Contact' | 'Legal';
   /** ISO date of the last meaningful content change. */
   updated: string;
   priority?: number;
@@ -53,6 +53,38 @@ export const SITE_PAGES: SitePage[] = [
     section: 'Writing',
     updated: '2026-11-07',
     priority: 0.8,
+  },
+  {
+    path: '/research',
+    title: 'Engineering research and benchmarks',
+    description: 'Reproducible experiments on Next.js indexing, on-device AI on Android and AI agent reliability.',
+    section: 'Research',
+    updated: '2026-12-04',
+    priority: 0.8,
+  },
+  {
+    path: '/research/nextjs-google-indexing-benchmark',
+    title: 'Next.js SSR vs CSR vs SSG: Google indexing experiment',
+    description: 'An 80-page experiment on how Google crawls, renders and indexes each Next.js rendering strategy behind Cloudflare.',
+    section: 'Research',
+    updated: '2026-12-04',
+    priority: 0.7,
+  },
+  {
+    path: '/research/on-device-ai-rust-android-benchmark',
+    title: 'On-device AI on budget Android: Rust vs JavaScript',
+    description: 'The same quantized model in React Native JavaScript and Rust on 4 GB and 8 GB Android phones.',
+    section: 'Research',
+    updated: '2026-12-04',
+    priority: 0.7,
+  },
+  {
+    path: '/research/ai-agent-failure-prediction-benchmark',
+    title: 'Why AI agents fail: 1,000-task reliability benchmark',
+    description: '1,000 agent tasks with injected failures, testing failure prediction, retries and cost per successful task.',
+    section: 'Research',
+    updated: '2026-12-04',
+    priority: 0.7,
   },
   {
     path: '/book',
