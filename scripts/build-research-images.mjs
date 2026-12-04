@@ -14,7 +14,9 @@ const MONO = 'JetBrains Mono, Consolas, Courier New, monospace';
 const SERIF = 'Georgia, Times New Roman, serif';
 const SANS = 'Inter, Segoe UI, Helvetica, Arial, sans-serif';
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Escapes text and attribute values (quotes included) for SVG output.
+const esc = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const text = (x, y, s, { size = 20, font = SANS, fill = C.ink, weight = 400, anchor = 'start', spacing = 0 } = {}) =>
   `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" letter-spacing="${spacing}">${esc(s)}</text>`;
 
