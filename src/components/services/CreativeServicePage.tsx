@@ -8,52 +8,41 @@ import DeferredClientTools from '@/components/ui/DeferredClientTools';
 import { getSiteUrl } from '@/lib/site-url';
 import { jsonLd } from '@/lib/seo';
 import type { CreativeService } from '@/lib/creative-services';
+import { SERVICE_META, breadcrumbLd, pageMetadata, resolvePageMeta, type PageMeta } from '@/lib/page-meta';
 
 const eyebrow = 'text-xs font-mono uppercase tracking-[0.3em] text-[hsl(var(--primary))]';
 const heading = 'mt-4 font-display text-4xl font-light sm:text-5xl';
 const muted = 'text-sm leading-relaxed text-[hsl(var(--muted-foreground))]';
 
+/** Service page meta: SERVICE_META entry when present, else the service's own fields. */
+function serviceMeta(service: CreativeService): PageMeta {
+  return SERVICE_META[service.path] ?? {
+    title: service.eyebrow,
+    seoTitle: `${service.metaTitle} | Zubair Hussain`,
+    seoDescription: service.metaDescription,
+    keywords: service.keywords,
+  };
+}
+
 export function creativeServiceMetadata(service: CreativeService): Metadata {
   const siteUrl = getSiteUrl();
-  const canonical = `${siteUrl}${service.path}`;
-  const images = [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: service.metaTitle }];
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title: service.metaTitle,
-    description: service.metaDescription,
-    keywords: service.keywords,
-    alternates: { canonical },
-    openGraph: {
-      type: 'website',
-      url: canonical,
-      title: `${service.metaTitle} | Zubair Hussain`,
-      description: service.metaDescription,
-      siteName: 'Zubair Hussain Portfolio',
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${service.metaTitle} | Zubair Hussain`,
-      description: service.metaDescription,
-      images,
-    },
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(serviceMeta(service), { siteUrl, canonical: `${siteUrl}${service.path}` });
 }
 
 export default function CreativeServicePage({ service, design }: { service: CreativeService; design: ReactNode }) {
   const siteUrl = getSiteUrl();
   const canonical = `${siteUrl}${service.path}`;
+  const meta = resolvePageMeta(serviceMeta(service));
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Service',
         '@id': `${canonical}#service`,
-        name: service.metaTitle,
+        name: meta.title,
+        alternateName: meta.ogTitle,
         serviceType: service.serviceType,
-        description: service.metaDescription,
+        description: meta.seoDescription,
         url: canonical,
         provider: { '@id': `${siteUrl}/#person` },
         areaServed: [
@@ -93,13 +82,7 @@ export default function CreativeServicePage({ service, design }: { service: Crea
           acceptedAnswer: { '@type': 'Answer', text: faq.a },
         })),
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: service.eyebrow, item: canonical },
-        ],
-      },
+      breadcrumbLd(meta, siteUrl, canonical),
     ],
   };
 
