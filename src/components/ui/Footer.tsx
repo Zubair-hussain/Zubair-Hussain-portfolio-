@@ -25,6 +25,7 @@ const footerLinks = [
   { label: 'Projects', href: '/#projects' },
   { label: 'Services', href: '/#services' },
   { label: 'Blog',     href: '/blogs' },
+  { label: 'Research', href: '/research' },
 ];
 
 // Clears the stored choice so the consent banner is shown again on reload.
