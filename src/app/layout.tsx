@@ -7,6 +7,7 @@ import { PROFILE } from '@/lib/zubair-profile';
 import { getSiteUrl } from '@/lib/site-url';
 import { headers } from 'next/headers';
 import { getAllPosts } from '@/lib/blog';
+import { HOME_META, resolvePageMeta } from '@/lib/page-meta';
 import '../styles/globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -47,12 +48,10 @@ const openGraphLocales: Record<string, string> = {
   de: 'de_DE',
 };
 
-// Name first for brand searches, then the three services people search for.
-const HOME_TITLE = 'Zubair Hussain | Web Developer, Video Editor & Designer';
-const HOME_DESCRIPTION =
-  'Zubair Hussain is a web developer, video editor and graphic designer in Hyderabad, Pakistan. Next.js websites, mobile apps and AI chatbots. Book a free call.';
-const HOME_SOCIAL_DESCRIPTION =
-  'Websites, mobile apps, AI chatbots, video editing and graphic design by Zubair Hussain in Hyderabad, Pakistan. See projects and reviews, then book a free call.';
+// Four titles and descriptions with fallbacks: see HOME_META in src/lib/page-meta.ts.
+const HOME = resolvePageMeta(HOME_META);
+const HOME_TITLE = HOME.seoTitle;
+const HOME_DESCRIPTION = HOME.seoDescription;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -70,36 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical,
     },
-    keywords: [
-      'Zubair Hussain',
-      'Zubair',
-      'Syed Zubair Hussain Shah',
-      'zubairhussain.xyz',
-      'Web Developer in Hyderabad Pakistan',
-      'Website Development Services',
-      'Video Editor in Hyderabad Pakistan',
-      'Graphic Designer in Hyderabad Pakistan',
-      'Zubair Hussain portfolio',
-      'Zubair Hussain developer',
-      'Full Stack Developer',
-      'Next.js Developer',
-      'React Native Developer',
-      'MERN Stack Developer',
-      'AI Integration',
-      'AI Chatbot Developer',
-      'Hire Next.js Developer',
-      'Freelance Web Developer',
-      'Freelance Full Stack Developer Pakistan',
-      'Web Developer Hyderabad Pakistan',
-      'Next.js Developer Pakistan',
-      'React Developer Pakistan',
-      'AI Developer Pakistan',
-      'Mobile App Developer',
-      'UI/UX Designer',
-      'Xovato',
-      'Video Editing Services',
-      'Graphic Design Services',
-    ],
+    keywords: HOME.keywords,
     authors: [{ name: 'Zubair Hussain', url: siteUrl }],
     creator: 'Zubair Hussain',
     publisher: 'Zubair Hussain',
@@ -109,8 +79,8 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'profile',
       locale: openGraphLocales[locale] ?? 'en_US',
       url: canonical,
-      title: HOME_TITLE,
-      description: HOME_SOCIAL_DESCRIPTION,
+      title: HOME.ogTitle,
+      description: HOME.ogDescription,
       siteName: 'Zubair Hussain Portfolio',
       firstName: 'Zubair',
       lastName: 'Hussain',
@@ -119,8 +89,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: HOME_TITLE,
-      description: HOME_SOCIAL_DESCRIPTION,
+      title: HOME.twitterTitle,
+      description: HOME.twitterDescription,
       // Twitter image reuses the dynamic opengraph-image.
     },
     robots: {
