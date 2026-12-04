@@ -9,74 +9,24 @@ import { getAllPostSummaries } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site-url";
 import { PROFILE } from "@/lib/zubair-profile";
 import { jsonLd, metaDescription } from "@/lib/seo";
+import { BLOG_META, breadcrumbLd, pageMetadata, resolvePageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-static";
 export const revalidate = false;
 
-const BLOG_TITLE = "Articles on Next.js, React Native & AI";
-const BLOG_DESCRIPTION =
-  "Practical Next.js, React Native and AI guides, real-world fixes and tech news explained simply by full-stack developer Zubair Hussain. Read the latest.";
-const BLOG_SOCIAL_DESCRIPTION =
-  "Practical Next.js, React Native and AI guides, real-world fixes and tech news explained simply by full-stack developer Zubair Hussain.";
+const META = resolvePageMeta(BLOG_META);
+const BLOG_DESCRIPTION = META.seoDescription;
 
 export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
   const canonical = `${siteUrl}/blogs`;
-  const images = [
-    {
-      url: `${siteUrl}/opengraph-image`,
-      width: 1200,
-      height: 630,
-      alt: "Articles by Zubair Hussain",
-    },
-  ];
-
+  const metadata = pageMetadata(BLOG_META, { siteUrl, canonical, imageAlt: "Articles by Zubair Hussain" });
   return {
-    metadataBase: new URL(siteUrl),
-    title: BLOG_TITLE,
-    description: BLOG_DESCRIPTION,
-    keywords: [
-      "Zubair Hussain blog",
-      "Next.js tutorials",
-      "React Native tutorials",
-      "AI development",
-      "full-stack development",
-      "web development blog",
-      "developer tools",
-      "software engineering articles",
-      "tech news explained",
-    ],
+    ...metadata,
     authors: [{ name: "Zubair Hussain", url: siteUrl }],
     alternates: {
       canonical,
-      types: {
-        "application/atom+xml": `${PROFILE.socials.blog}feeds/posts/default`,
-      },
-    },
-    openGraph: {
-      type: "website",
-      url: canonical,
-      title: `${BLOG_TITLE} | Zubair Hussain`,
-      description: BLOG_SOCIAL_DESCRIPTION,
-      siteName: "Zubair Hussain Portfolio",
-      locale: "en_US",
-      images,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${BLOG_TITLE} | Zubair Hussain`,
-      description: BLOG_SOCIAL_DESCRIPTION,
-      images,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
+      types: { "application/atom+xml": `${PROFILE.socials.blog}feeds/posts/default` },
     },
   };
 }
@@ -93,7 +43,8 @@ export default async function BlogIndexPage() {
         "@type": "CollectionPage",
         "@id": `${canonical}#webpage`,
         url: canonical,
-        name: `${BLOG_TITLE} | Zubair Hussain`,
+        name: META.seoTitle,
+        alternativeHeadline: META.ogTitle,
         description: BLOG_DESCRIPTION,
         inLanguage: "en",
         isPartOf: { "@id": `${siteUrl}/#website` },
@@ -123,19 +74,7 @@ export default async function BlogIndexPage() {
           ...(post.image ? { image: post.image } : {}),
         })),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonical}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Articles",
-            item: canonical,
-          },
-        ],
-      },
+      breadcrumbLd(BLOG_META, siteUrl, canonical),
     ],
   };
 

@@ -45,8 +45,15 @@ function canonicalRedirect(request: NextRequest): NextResponse | null {
     hostname === CANONICAL_HOST &&
     (forwardedProto === 'http' || (!forwardedProto && request.nextUrl.protocol === 'http:'));
 
-  if (!wrongHost && !insecure) return null;
-  return NextResponse.redirect(new URL(path, CANONICAL_ORIGIN), 301);
+  // Legacy /blog/ paths and renamed slugs are redirected here, not in
+  // next.config.mjs: config redirects run before middleware, so they caused a
+  // second hop (http://.../blog/x -> http://.../blogs/x -> https://...).
+  const pathChanged = path !== `${request.nextUrl.pathname}${request.nextUrl.search}`;
+
+  if (!wrongHost && !insecure && !pathChanged) return null;
+  // Path-only fixes on localhost stay local; everything else goes to the canonical origin.
+  const origin = hostname === CANONICAL_HOST || wrongHost ? CANONICAL_ORIGIN : request.nextUrl.origin;
+  return NextResponse.redirect(new URL(path, origin), 301);
 }
 
 export function middleware(request: NextRequest) {
