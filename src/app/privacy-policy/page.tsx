@@ -8,38 +8,19 @@ import DeferredClientTools from "@/components/ui/DeferredClientTools";
 import { getSiteUrl } from "@/lib/site-url";
 import { PROFILE } from "@/lib/zubair-profile";
 import { jsonLd } from "@/lib/seo";
+import { PRIVACY_META, breadcrumbLd, pageMetadata, resolvePageMeta } from "@/lib/page-meta";
 
 export const dynamic = "force-static";
 export const revalidate = false;
 
-const TITLE = "Privacy & Cookie Policy";
-const DESCRIPTION =
-  "How zubairhussain.xyz collects, uses and protects personal data and cookies, including your rights under GDPR, UK GDPR, CCPA/CPRA and other privacy laws.";
+const META = resolvePageMeta(PRIVACY_META);
+const TITLE = META.title;
+const DESCRIPTION = META.seoDescription;
 const LAST_UPDATED = "October 31, 2026";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
-  const canonical = `${siteUrl}/privacy-policy`;
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title: TITLE,
-    description: DESCRIPTION,
-    alternates: { canonical },
-    openGraph: {
-      type: "website",
-      url: canonical,
-      title: `${TITLE} | Zubair Hussain`,
-      description: DESCRIPTION,
-      siteName: "Zubair Hussain Portfolio",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${TITLE} | Zubair Hussain`,
-      description: DESCRIPTION,
-    },
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(PRIVACY_META, { siteUrl, canonical: `${siteUrl}/privacy-policy` });
 }
 
 function Section({
@@ -72,21 +53,14 @@ export default function PrivacyPolicyPage() {
         "@type": "WebPage",
         "@id": `${canonical}#webpage`,
         url: canonical,
-        name: `${TITLE} | Zubair Hussain`,
+        name: META.seoTitle,
         description: DESCRIPTION,
         inLanguage: "en",
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#person` },
         breadcrumb: { "@id": `${canonical}#breadcrumb` },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonical}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: TITLE, item: canonical },
-        ],
-      },
+      breadcrumbLd(PRIVACY_META, siteUrl, canonical),
     ],
   };
 
