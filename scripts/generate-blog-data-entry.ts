@@ -41,6 +41,12 @@ const posts = [...postsBySourceAndLanguage.values()]
   .sort((a, b) => Date.parse(b.isoDate) - Date.parse(a.isoDate))
   .map((post, index) => ({
     ...post,
+    // Archived posts skip sanitizeHtml, so drop language-alternate attributes
+    // here too: every page keeps a single canonical URL.
+    contentHtml: post.contentHtml.replace(
+      /\shreflang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,
+      "",
+    ),
     tags:
       index === 0
         ? [

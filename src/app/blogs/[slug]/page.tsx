@@ -13,7 +13,6 @@ import {
   getRelatedPosts,
 } from "@/lib/blog";
 import { getSiteUrl } from "@/lib/site-url";
-import { hreflangFor } from "@/lib/hreflang";
 import { PROFILE } from "@/lib/zubair-profile";
 import {
   extractFaq,
@@ -84,7 +83,6 @@ export async function generateMetadata({
           alt: post.title,
         },
       ];
-  const languageAlternates = hreflangFor(post, siteUrl);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -95,12 +93,8 @@ export async function generateMetadata({
     creator: PROFILE.name,
     publisher: PROFILE.name,
     category: topics[0],
-    alternates: {
-      canonical,
-      ...(Object.keys(languageAlternates).length
-        ? { languages: languageAlternates }
-        : {}),
-    },
+    // One URL per page: self-referencing canonical only, no hreflang alternates.
+    alternates: { canonical },
     openGraph: {
       type: "article",
       url: canonical,
@@ -209,17 +203,6 @@ export default async function BlogPostPage({ params }: PageProps) {
     keywords: post.seoKeywords.join(", "),
     ...(topics[0] ? { articleSection: topics[0] } : {}),
     ...(timeRequired ? { timeRequired } : {}),
-    ...(Object.keys(hreflangFor(post, siteUrl)).length > 1
-      ? {
-          workTranslation: Object.entries(hreflangFor(post, siteUrl))
-            .filter(([lang, url]) => lang !== "x-default" && url !== canonical)
-            .map(([lang, url]) => ({
-              "@type": "BlogPosting",
-              inLanguage: lang,
-              url,
-            })),
-        }
-      : {}),
   };
 
   // FAQPage schema from the article's own FAQ section (only when it has one).
@@ -372,7 +355,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <a
                         key={`${translation.lang}-${translation.url}`}
                         href={translation.url}
-                        hrefLang={translation.lang}
                         lang={translation.lang}
                         className="rounded-full border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-mono uppercase text-[hsl(var(--primary))] transition-colors hover:border-[hsl(var(--primary)/0.7)]"
                       >

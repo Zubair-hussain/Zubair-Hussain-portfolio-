@@ -1,13 +1,14 @@
 /**
- * Translation graph + hreflang helpers shared by the article page and the
- * sitemap, so both always emit the same, reciprocal annotations.
+ * Translation graph used for the visible "Translations" links on articles.
  *
  * Rules enforced here:
  *  - every translation link points at the canonical /blogs/<slug> URL, never at
  *    the legacy /blog/ route (which 301s) or an absolute zubairhussain.xyz URL;
  *  - links are symmetric: if A lists B, B lists A;
- *  - hreflang only ever lists on-site articles that really exist;
- *  - each article is self-referencing and the set carries an x-default.
+ *  - only on-site articles that really exist are linked.
+ *
+ * No hreflang/language alternates are emitted in metadata or the sitemap:
+ * every page carries a single self-referencing canonical URL.
  */
 interface Translatable {
   slug: string;
@@ -60,19 +61,4 @@ export function reconcileTranslations<T extends Translatable>(posts: T[]): T[] {
       ...(external.get(post.slug) ?? []),
     ],
   }));
-}
-
-/** hreflang map for one article: self, on-site translations, x-default. */
-export function hreflangFor(post: Translatable, siteUrl: string): Record<string, string> {
-  const self = `${siteUrl}/blogs/${post.slug}`;
-  const others = post.translations
-    .map((t) => ({ lang: t.lang, path: canonicalArticlePath(t.url) }))
-    .filter((t) => isOnSite(t.path) && t.lang !== post.lang);
-  if (others.length === 0) return {};
-
-  const languages: Record<string, string> = { [post.lang]: self };
-  for (const { lang, path } of others) languages[lang] ??= `${siteUrl}${path}`;
-  const english = languages.en;
-  if (english) languages["x-default"] = english;
-  return languages;
 }

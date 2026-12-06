@@ -423,6 +423,8 @@ function sanitizeHtml(value: string) {
       /<iframe\b([^>]*)srcdoc\s*=\s*(?:"[^"]*"|'[^']*')[^>]*>[\s\S]*?<\/iframe>/gi,
       "",
     )
+    // No language-alternate signals anywhere: one canonical URL per page.
+    .replace(/\shreflang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/\son\w+\s*=\s*"[^"]*"/gi, "")
     .replace(/\son\w+\s*=\s*'[^']*'/gi, "")
     .replace(/\son\w+\s*=\s*[^\s>]+/gi, "")
