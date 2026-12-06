@@ -1,17 +1,14 @@
 import { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/site-url';
 import { getAllPosts } from '@/lib/blog';
-import { hreflangFor } from '@/lib/hreflang';
 import { SITE_PAGES } from '@/lib/site-pages';
 
 export const dynamic = 'force-static';
 export const revalidate = false;
 
 /**
- * Every article in every language, each with hreflang alternates so Google
- * treats translations as one article in several languages instead of
- * competing duplicates. Only canonical https://zubairhussain.xyz/blogs/ URLs
- * are listed (never /blog/, www or http).
+ * One entry per URL, no hreflang/language alternates. Only canonical
+ * https://zubairhussain.xyz/blogs/ URLs are listed (never /blog/, www or http).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
@@ -23,16 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }, new Date(0));
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => {
-    const url = `${siteUrl}/blogs/${post.slug}`;
-    const languages = hreflangFor(post, siteUrl);
-    const hasAlternates = Object.keys(languages).length > 0;
-
     return {
-      url,
+      url: `${siteUrl}/blogs/${post.slug}`,
       lastModified: post.isoUpdated ? new Date(post.isoUpdated) : new Date(),
       changeFrequency: 'weekly',
       priority: post.lang === 'en' ? 0.7 : 0.5,
-      ...(hasAlternates ? { alternates: { languages } } : {}),
     };
   });
 
