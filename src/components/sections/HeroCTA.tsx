@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Calendar, PlayCircle, X } from 'lucide-react';
+import { Calendar, CircleHelp, PlayCircle, X } from 'lucide-react';
 import { PROFILE } from '@/lib/zubair-profile';
 import { useTheme } from '@/components/ui/ThemeProvider';
+import ScheduleGuide, { SCHEDULE_GUIDE_STORAGE_KEY } from '@/components/ui/ScheduleGuide';
 
 const buttonVariants = {
   hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
@@ -41,6 +42,27 @@ export default function HeroCTA() {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+
+  const openSchedule = () => {
+    let seen = false;
+    try {
+      seen = window.localStorage.getItem(SCHEDULE_GUIDE_STORAGE_KEY) === '1';
+    } catch {
+      // Storage can be blocked; showing the guide again is harmless.
+    }
+    setGuideOpen(!seen);
+    setScheduleOpen(true);
+  };
+
+  const finishGuide = () => {
+    setGuideOpen(false);
+    try {
+      window.localStorage.setItem(SCHEDULE_GUIDE_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage failures.
+    }
+  };
   const scheduleActionStyle = isLight
     ? {
         background: '#181a27',
@@ -97,22 +119,38 @@ export default function HeroCTA() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setScheduleOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:border-red-500/40 hover:text-white"
-                aria-label="Close scheduler"
-              >
-                <X size={18} />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setGuideOpen(true)}
+                  className="flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 text-[11px] font-medium text-white/60 transition-colors hover:border-red-500/40 hover:text-white"
+                  aria-label="How booking works"
+                >
+                  <CircleHelp size={15} />
+                  <span className="hidden sm:inline">How it works</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScheduleOpen(false)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:border-red-500/40 hover:text-white"
+                  aria-label="Close scheduler"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
-            <iframe
-              src="/book.html"
-              title="Schedule a call with Zubair"
-              className="h-full w-full flex-1 bg-white"
-              data-lenis-prevent="true"
-            />
+            <div className="relative flex flex-1 flex-col">
+              <iframe
+                src="/book.html"
+                title="Schedule a call with Zubair"
+                className="h-full w-full flex-1 bg-white"
+                data-lenis-prevent="true"
+              />
+              <AnimatePresence>
+                {guideOpen && <ScheduleGuide onDone={finishGuide} />}
+              </AnimatePresence>
+            </div>
           </motion.div>
         </motion.div>
       )}
@@ -147,7 +185,7 @@ export default function HeroCTA() {
       >
         <motion.button
           type="button"
-          onClick={() => setScheduleOpen(true)}
+          onClick={openSchedule}
           variants={buttonVariants}
           whileHover={{ scale: 1.04, y: -2 }}
           whileTap={{ scale: 0.97 }}
@@ -180,7 +218,10 @@ export default function HeroCTA() {
 
           <span
             className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            style={{ boxShadow: '0 0 28px rgba(var(--brand-rgb),0.45), 0 0 60px rgba(var(--brand-rgb),0.2)' }}
+            style={{
+              boxShadow:
+                '0 0 28px rgba(var(--brand-rgb),0.45), 0 0 60px rgba(var(--brand-rgb),0.2)',
+            }}
           />
         </motion.button>
 
@@ -222,7 +263,10 @@ export default function HeroCTA() {
 
             <span
               className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              style={{ boxShadow: '0 0 28px rgba(var(--brand-rgb),0.45), 0 0 60px rgba(var(--brand-rgb),0.2)' }}
+              style={{
+                boxShadow:
+                  '0 0 28px rgba(var(--brand-rgb),0.45), 0 0 60px rgba(var(--brand-rgb),0.2)',
+              }}
             />
           </motion.a>
         ))}
