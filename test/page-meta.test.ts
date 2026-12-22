@@ -11,6 +11,7 @@ import {
 } from '../src/lib/page-meta';
 import { GRAPHIC_DESIGN, VIDEO_EDITING, WEB_DEVELOPMENT } from '../src/lib/creative-services';
 import { RESEARCH, RESEARCH_INDEX_META } from '../src/lib/research';
+import { CASE_STUDIES, CASE_STUDIES_INDEX_META } from '../src/lib/case-studies';
 
 const ALL: Array<[string, PageMeta]> = [
   ['home', HOME_META],
@@ -19,6 +20,8 @@ const ALL: Array<[string, PageMeta]> = [
   ...Object.entries(SERVICE_META),
   ['research', RESEARCH_INDEX_META],
   ...RESEARCH.map((s): [string, PageMeta] => [s.slug, s.meta]),
+  ['case-studies', CASE_STUDIES_INDEX_META],
+  ...CASE_STUDIES.map((s): [string, PageMeta] => [s.slug, s.meta]),
 ];
 
 describe('research studies', () => {
