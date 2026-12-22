@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="The line of code “return False” scored 96.4% accuracy and caught 0 of 2,149 failures in a simulated test.">
+<title>The line of code “return False” scored 96.4% accuracy and caught 0 of 2,149 failures in a simulated test.</title>
+<rect width="1200" height="630" fill="#FAF9F5"/>
+<text x="70" y="92" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="22" font-weight="600" fill="#B85C3E" text-anchor="start" letter-spacing="2">CASE STUDY · AI MODEL EVALUATION</text>
+<rect x="70" y="130" width="1060" height="130" rx="16" fill="#141413"/>
+<text x="110" y="214" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="58" font-weight="400" fill="#FAF9F5" text-anchor="start" letter-spacing="0">return False</text>
+<text x="66" y="420" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="124" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">96.4%</text>
+<text x="74" y="474" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">accuracy</text>
+<path d="M600 312 V478" stroke="#D6D2C4" stroke-width="2"/>
+<text x="658" y="420" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="124" font-weight="700" fill="#B85C3E" text-anchor="start" letter-spacing="0">0</text>
+<text x="664" y="474" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">of 2,149 failures caught</text>
+<text x="70" y="572" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">Simulated data, 60,000 test cases · zubairhussain.xyz</text>
+</svg>
