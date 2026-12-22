@@ -7,7 +7,7 @@ export interface SitePage {
   path: string;
   title: string;
   description: string;
-  section: 'Main' | 'Services' | 'Writing' | 'Research' | 'Contact' | 'Legal';
+  section: 'Main' | 'Services' | 'Writing' | 'Case studies' | 'Research' | 'Contact' | 'Legal';
   /** ISO date of the last meaningful content change. */
   updated: string;
   priority?: number;
@@ -52,6 +52,22 @@ export const SITE_PAGES: SitePage[] = [
     description: 'Guides and news on Next.js, React Native, AI and developer tools.',
     section: 'Writing',
     updated: '2026-11-07',
+    priority: 0.8,
+  },
+  {
+    path: '/case-studies',
+    title: 'AI case studies',
+    description: 'Finished AI work with the counts behind the score: what the model caught, missed and got wrong.',
+    section: 'Case studies',
+    updated: '2026-12-23',
+    priority: 0.8,
+  },
+  {
+    path: '/case-studies/ai-accuracy-vs-f1-score',
+    title: 'Accuracy vs F1 score: how 96.4% accuracy caught nothing',
+    description: 'A case study on simulated data: why accuracy hides missed failures and false alarms, and 5 questions to ask an AI vendor.',
+    section: 'Case studies',
+    updated: '2026-12-23',
     priority: 0.8,
   },
   {
