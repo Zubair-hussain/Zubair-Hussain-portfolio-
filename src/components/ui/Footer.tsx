@@ -25,6 +25,7 @@ const footerLinks = [
   { label: 'Projects', href: '/#projects' },
   { label: 'Services', href: '/#services' },
   { label: 'Blog',     href: '/blogs' },
+  { label: 'Case studies', href: '/case-studies' },
   { label: 'Research', href: '/research' },
 ];
 
