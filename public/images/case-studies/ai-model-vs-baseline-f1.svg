@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-label="F1 scores on simulated data. Failure prediction: return False 0, one-number rule 0.330, TrainGuard-v1 0.958. Run reproducibility: always yes 0.831, TrainGuard-v1 0.822.">
+<title>F1 scores on simulated data. Failure prediction: return False 0, one-number rule 0.330, TrainGuard-v1 0.958. Run reproducibility: always yes 0.831, TrainGuard-v1 0.822.</title>
+<rect width="720" height="500" fill="#FAF9F5"/>
+<text x="36" y="56" font-family="Georgia, Times New Roman, serif" font-size="29" font-weight="400" fill="#141413" text-anchor="start" letter-spacing="0">F1 score: one clear win, one narrow loss</text>
+<text x="36" y="112" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">Will the run fail in the next 10 steps?</text>
+<path d="M230 132 V252" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="155" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">return False</text>
+<text x="240" y="155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0</text>
+<text x="216" y="197" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">One-number rule</text>
+<path d="M230 178 H348.1 q4 0 4 4 V198 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="362.1" y="197" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0.330</text>
+<text x="216" y="239" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">TrainGuard-v1</text>
+<path d="M230 220 H580.5 q4 0 4 4 V240 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="594.46" y="239" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0.958</text>
+<text x="36" y="304" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">Is the run marked as reproducible?</text>
+<path d="M230 324 V402" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="347" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">Always “yes”</text>
+<path d="M230 328 H533.5 q4 0 4 4 V348 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="547.47" y="347" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0.831</text>
+<text x="216" y="389" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">TrainGuard-v1</text>
+<path d="M230 370 H530.1 q4 0 4 4 V390 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="544.14" y="389" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0.822</text>
+<text x="36" y="440" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">F1 runs from 0 to 1. Higher is better.</text>
+<text x="36" y="474" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">Simulated data · TrainGuard-10M · 60,000 test cases</text>
+</svg>

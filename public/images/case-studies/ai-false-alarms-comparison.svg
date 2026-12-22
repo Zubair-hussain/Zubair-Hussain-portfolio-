@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-label="Bar chart of simulated test results. One-number rule: 2,079 caught, 70 missed, 8,354 false alarms. TrainGuard-v1: 2,040 caught, 109 missed, 71 false alarms.">
+<title>Bar chart of simulated test results. One-number rule: 2,079 caught, 70 missed, 8,354 false alarms. TrainGuard-v1: 2,040 caught, 109 missed, 71 false alarms.</title>
+<rect width="720" height="500" fill="#FAF9F5"/>
+<text x="36" y="56" font-family="Georgia, Times New Roman, serif" font-size="29" font-weight="400" fill="#141413" text-anchor="start" letter-spacing="0">Similar catches, very different false alarms</text>
+<text x="36" y="112" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">One-number rule (flags slow steps)</text>
+<path d="M230 132 V252" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">Caught</text>
+<path d="M230 136 H318.1 q4 0 4 4 V156 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="332.07924347617904" y="155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">2,079</text>
+<text x="216" y="197" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">Missed</text>
+<path d="M230 178 H230.0 q3.100311228154178 0 3.100311228154178 3.100311228154178 V198.89968877184583 q0 3.100311228154178 -3.100311228154178 3.100311228154178 H230 Z" fill="#8A877D"/>
+<text x="243.10031122815417" y="197" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">70</text>
+<text x="216" y="239" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">False alarms</text>
+<path d="M230 220 H596.0 q4 0 4 4 V240 q0 4 -4 4 H230 Z" fill="#B85C3E"/>
+<text x="610" y="239" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">8,354</text>
+<text x="36" y="296" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">TrainGuard-v1 (trained neural network)</text>
+<path d="M230 316 V436" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="339" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">Caught</text>
+<path d="M230 320 H316.4 q4 0 4 4 V340 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="330.35192722049317" y="339" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">2,040</text>
+<text x="216" y="381" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">Missed</text>
+<path d="M230 362 H230.8 q4 0 4 4 V382 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="244.82762748384008" y="381" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">109</text>
+<text x="216" y="423" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">False alarms</text>
+<path d="M230 404 H230.0 q3.14460138855638 0 3.14460138855638 3.14460138855638 V424.8553986114436 q0 3.14460138855638 -3.14460138855638 3.14460138855638 H230 Z" fill="#B85C3E"/>
+<text x="243.14460138855637" y="423" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">71</text>
+<text x="36" y="474" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">Simulated data · TrainGuard-10M · 60,000 test cases</text>
+</svg>

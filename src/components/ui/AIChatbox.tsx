@@ -28,6 +28,8 @@ const STORAGE_KEY = 'zh-live-chat';
 const POLL_OPEN_MS = 4000;
 const POLL_CLOSED_MS = 60000;
 const MAX_LENGTH = 2000;
+// Service worker (public/chat-sw.js) that shows "Zubair replied" after the visitor leaves.
+const SW_PATH = '/chat-sw.js';
 
 type Author = 'visitor' | 'ai' | 'zubair';
 
@@ -65,6 +67,7 @@ interface LiveResponse {
   aiActive?: unknown;
   identified?: unknown;
   handoff?: unknown;
+  push?: { enabled?: boolean; publicKey?: string };
   error?: unknown;
 }
 
@@ -72,6 +75,7 @@ interface Saved {
   token?: string;
   identified?: boolean;
   emailDismissed?: boolean;
+  notifyDismissed?: boolean;
   agent?: Agent;
 }
 
@@ -86,6 +90,20 @@ const WELCOME: ChatMessage = {
 
 const QUICK_REPLIES = ['What can Zubair build?', 'Show me pricing', 'Recent projects', 'Book a call'];
 const HUMAN_REPLY = 'Talk to Zubair';
+
+/* ---------------------------- notifications ----------------------------- */
+
+function notifyPermission(): NotificationPermission | 'unsupported' {
+  return typeof Notification === 'undefined' ? 'unsupported' : Notification.permission;
+}
+
+function keyBytes(base64Url: string): Uint8Array<ArrayBuffer> {
+  const padded = base64Url + '='.repeat((4 - (base64Url.length % 4)) % 4);
+  const raw = atob(padded.replace(/-/g, '+').replace(/_/g, '/'));
+  const out = new Uint8Array(new ArrayBuffer(raw.length));
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
 
 /* ------------------------------- storage -------------------------------- */
 
@@ -192,6 +210,7 @@ export default function AIChatbox() {
   const [unread, setUnread] = useState(0);
   const [hasThread, setHasThread] = useState(false);
   const [askEmail, setAskEmail] = useState(false);
+  const [askNotify, setAskNotify] = useState(false);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
   const [liveDown, setLiveDownState] = useState(false);
@@ -200,6 +219,8 @@ export default function AIChatbox() {
   const [agent, setAgent] = useState<Agent>(() => (loadSaved().agent === 'zubair' ? 'zubair' : 'ai'));
 
   const tokenRef = useRef<string | null>(null);
+  const pushKeyRef = useRef('');
+  const pushTriedRef = useRef(false);
   const lastIdRef = useRef(0);
   const localCounter = useRef(0);
   const openRef = useRef(false);
@@ -217,6 +238,16 @@ export default function AIChatbox() {
     openRef.current = isOpen;
   }, [isOpen]);
 
+  // Tapping a push notification re-opens the chat.
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'open-chat') setIsOpen(true);
+    };
+    navigator.serviceWorker.addEventListener('message', onMessage);
+    return () => navigator.serviceWorker.removeEventListener('message', onMessage);
+  }, []);
+
   /* ----------------------------- API helpers ---------------------------- */
 
   const live = useCallback(async (path: string, init?: { method?: string; body?: unknown }) => {
@@ -229,9 +260,30 @@ export default function AIChatbox() {
       body: init?.body !== undefined ? JSON.stringify(init.body) : undefined,
       credentials: 'omit',
     });
-    const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
-    return { ok: res.ok, status: res.status, data: data as LiveResponse };
+    const data = (res.status === 204 ? {} : await res.json().catch(() => ({}))) as LiveResponse;
+    if (data.push?.enabled && typeof data.push.publicKey === 'string') pushKeyRef.current = data.push.publicKey;
+    return { ok: res.ok, status: res.status, data };
   }, []);
+
+  /** After "Notify me": let the server reach this browser even once the page is closed. */
+  const subscribePush = useCallback(async () => {
+    if (!tokenRef.current || !pushKeyRef.current || pushTriedRef.current) return;
+    if (notifyPermission() !== 'granted' || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+    pushTriedRef.current = true;
+    try {
+      await navigator.serviceWorker.register(SW_PATH);
+      const registration = await navigator.serviceWorker.ready;
+      const subscription =
+        (await registration.pushManager.getSubscription()) ||
+        (await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: keyBytes(pushKeyRef.current),
+        }));
+      await live('/push/subscribe', { method: 'POST', body: { subscription: subscription.toJSON() } });
+    } catch {
+      /* in-page alerts still work */
+    }
+  }, [live]);
 
   const forgetThread = useCallback(() => {
     tokenRef.current = null;
@@ -262,10 +314,29 @@ export default function AIChatbox() {
     if (countUnread && !openRef.current) {
       setUnread((n) => n + fresh.filter((m) => m.author !== 'visitor').length);
     }
+
+    // Zubair replied while the chat is closed or the tab is in the background.
+    const human = fresh.filter((m) => m.author === 'zubair');
+    if (countUnread && human.length && (document.hidden || !openRef.current) && notifyPermission() === 'granted') {
+      try {
+        const note = new Notification(`${PROFILE.shortName} replied`, {
+          body: String(human[human.length - 1].text).slice(0, 160),
+          tag: 'zubair-chat-reply',
+        });
+        note.onclick = () => {
+          window.focus();
+          setIsOpen(true);
+          note.close();
+        };
+      } catch {
+        /* some mobile browsers only allow service-worker notifications */
+      }
+    }
   }, []);
 
   const poll = useCallback(async () => {
-    if (!API_BASE || !tokenRef.current || document.hidden) return;
+    // Keep checking in a background tab once notifications are allowed.
+    if (!API_BASE || !tokenRef.current || (document.hidden && notifyPermission() !== 'granted')) return;
     try {
       const { ok, status: code, data } = await live(`/messages?after=${lastIdRef.current}`);
       if (code === 401 || code === 404) return forgetThread();
@@ -276,10 +347,11 @@ export default function AIChatbox() {
       setZubairTyping(Boolean(data.typing));
       setAiActive(data.aiActive !== false);
       if (data.identified) persist({ identified: true });
+      void subscribePush();
     } catch {
       /* offline — try again on the next tick */
     }
-  }, [absorb, forgetThread, live, setLiveDown]);
+  }, [absorb, forgetThread, live, setLiveDown, subscribePush]);
 
   /* ------------------------------ lifecycle ----------------------------- */
 
@@ -328,7 +400,7 @@ export default function AIChatbox() {
   useEffect(() => {
     const node = scrollRef.current;
     if (node) node.scrollTop = node.scrollHeight;
-  }, [messages, sending, zubairTyping, askEmail, isOpen]);
+  }, [messages, sending, zubairTyping, askEmail, askNotify, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -394,9 +466,13 @@ export default function AIChatbox() {
       // The visitor asked the AI for a human → hand the chat straight to Zubair.
       if (data.handoff === true) switchTo('zubair', true);
 
-      // Crisp-style: once they've written and Zubair isn't online, offer email follow-up.
+      // Zubair isn't online: offer to notify them when he replies, else ask for an email.
       const saved = loadSaved();
-      if (!saved.identified && !saved.emailDismissed && !data.status?.online) setAskEmail(true);
+      if (!data.status?.online) {
+        if (notifyPermission() === 'default' && !saved.notifyDismissed) setAskNotify(true);
+        else if (!saved.identified && !saved.emailDismissed && notifyPermission() !== 'granted') setAskEmail(true);
+      }
+      void subscribePush();
       return true;
     }
     return false;
@@ -478,6 +554,30 @@ export default function AIChatbox() {
   const dismissEmail = () => {
     persist({ emailDismissed: true });
     setAskEmail(false);
+  };
+
+  const afterNotifyChoice = () => {
+    setAskNotify(false);
+    const saved = loadSaved();
+    // Visitors who allowed notifications don't need the email fallback.
+    setAskEmail(!saved.identified && !saved.emailDismissed && notifyPermission() !== 'granted');
+  };
+
+  const allowNotifications = async () => {
+    let permission: NotificationPermission = 'denied';
+    try {
+      permission = await Notification.requestPermission();
+    } catch {
+      /* blocked by the browser */
+    }
+    if (permission === 'granted') void subscribePush();
+    else persist({ notifyDismissed: true });
+    afterNotifyChoice();
+  };
+
+  const skipNotifications = () => {
+    persist({ notifyDismissed: true });
+    afterNotifyChoice();
   };
 
   /* -------------------------------- render ------------------------------ */
@@ -589,7 +689,18 @@ export default function AIChatbox() {
                 </div>
               )}
 
-              {askEmail && hasThread && !online && (
+              {askNotify && hasThread && !online && (
+                <div className="zc-card">
+                  <strong>{PROFILE.shortName} will reply soon</strong>
+                  <p>Allow notifications and we'll alert you the moment {PROFILE.shortName} replies, even if you switch tabs.</p>
+                  <div className="zc-btns">
+                    <button type="button" className="zc-save" onClick={allowNotifications}>Notify me</button>
+                    <button type="button" className="zc-skip" onClick={skipNotifications}>No thanks</button>
+                  </div>
+                </div>
+              )}
+
+              {askEmail && !askNotify && hasThread && !online && (
                 <div className="zc-card">
                   <strong>Get {PROFILE.shortName}'s reply by email</strong>
                   <p>He typically replies {status?.replyTime || 'within 1 hour'}. Leave your email so you don't miss it.</p>

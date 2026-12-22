@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="530" viewBox="0 0 720 530" role="img" aria-label="Bar charts comparing accuracy with failures caught. return False: 96.4% accuracy, 0 caught. One-number rule: 86.0%, 2,079 caught. TrainGuard-v1: 99.7%, 2,040 caught, out of 2,149 simulated failures.">
+<title>Bar charts comparing accuracy with failures caught. return False: 96.4% accuracy, 0 caught. One-number rule: 86.0%, 2,079 caught. TrainGuard-v1: 99.7%, 2,040 caught, out of 2,149 simulated failures.</title>
+<rect width="720" height="530" fill="#FAF9F5"/>
+<text x="36" y="56" font-family="Georgia, Times New Roman, serif" font-size="29" font-weight="400" fill="#141413" text-anchor="start" letter-spacing="0">Accuracy hides which predictor finds failures</text>
+<text x="36" y="116" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">Accuracy</text>
+<path d="M230 136 V256" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="159" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">return False</text>
+<path d="M230 140 H582.7 q4 0 4 4 V160 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="596.6800000000001" y="159" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">96.4%</text>
+<text x="216" y="201" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">One-number rule</text>
+<path d="M230 182 H544.2 q4 0 4 4 V202 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="558.2" y="201" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">86.0%</text>
+<text x="216" y="243" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">TrainGuard-v1</text>
+<path d="M230 224 H594.9 q4 0 4 4 V244 q0 4 -4 4 H230 Z" fill="#8A877D"/>
+<text x="608.89" y="243" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">99.7%</text>
+<text x="36" y="320" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">Failures caught, out of 2,149</text>
+<path d="M230 340 V460" stroke="#D6D2C4" stroke-width="1"/>
+<text x="216" y="363" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">return False</text>
+<text x="240" y="363" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">0</text>
+<text x="216" y="405" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">One-number rule</text>
+<path d="M230 386 H583.9 q4 0 4 4 V406 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="597.9478827361563" y="405" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">2,079</text>
+<text x="216" y="447" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#141413" text-anchor="end" letter-spacing="0">TrainGuard-v1</text>
+<path d="M230 428 H577.2 q4 0 4 4 V448 q0 4 -4 4 H230 Z" fill="#2A78D6"/>
+<text x="591.2331316891577" y="447" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#141413" text-anchor="start" letter-spacing="0">2,040</text>
+<text x="36" y="504" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">Simulated data · TrainGuard-10M · 60,000 test cases</text>
+</svg>

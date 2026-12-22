@@ -76,14 +76,8 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   rewrites: async () => [{ source: '/book', destination: '/book.html' }],
-  redirects: async () => [
-    { source: '/blog/gta-6-map-leak-explained', destination: '/blogs/gta-6-map-leak-vice-city-leonida-explained', statusCode: 301 },
-    { source: '/blogs/gta-6-map-leak-explained', destination: '/blogs/gta-6-map-leak-vice-city-leonida-explained', statusCode: 301 },
-    { source: '/blog/cursor-origin-vs-github', destination: '/blogs/cursor-origin-vs-github-git-hosting-2026', statusCode: 301 },
-    { source: '/blogs/cursor-origin-vs-github', destination: '/blogs/cursor-origin-vs-github-git-hosting-2026', statusCode: 301 },
-    { source: '/blog', destination: '/blogs', statusCode: 301 },
-    { source: '/blog/:slug', destination: '/blogs/:slug', statusCode: 301 },
-  ],
+  // /blog -> /blogs and renamed-slug redirects live in src/middleware.ts so
+  // every legacy URL reaches https://zubairhussain.xyz/blogs/... in one 301.
   headers: async () => [
     {
       source: '/(.*)',

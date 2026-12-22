@@ -282,6 +282,8 @@ html[data-theme="light"] .zc {
   color: var(--zc-text);
 }
 .zc-card .zc-save { padding: 8px 12px; border-radius: 10px; background: var(--zc-brand) !important; color: #fff !important; font-size: 12.5px; font-weight: 600; }
+.zc-btns { display: flex; align-items: center; gap: 12px; }
+.zc-btns .zc-skip { margin-top: 0; }
 .zc-card .zc-skip { margin-top: 6px; font-size: 11.5px; color: var(--zc-muted); text-decoration: underline; }
 .zc-card .zc-error { color: var(--zc-brand-2); margin: 6px 0 0; }
 

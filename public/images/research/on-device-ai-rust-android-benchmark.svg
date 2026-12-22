@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Experiment design: one quantized model run through a JavaScript path and a Rust native path on 4 GB and 8 GB Android phones, measuring latency, memory, heat, battery and crashes.">
+<rect width="1200" height="630" rx="20" fill="#FAF9F5"/>
+<text x="60" y="78" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="18" font-weight="600" fill="#B85C3E" text-anchor="start" letter-spacing="2">ZH-RESEARCH-002 · EXPERIMENT DESIGN</text>
+<text x="60" y="150" font-family="Georgia, Times New Roman, serif" font-size="46" font-weight="400" fill="#141413" text-anchor="start" letter-spacing="0">AI on budget Android: Rust vs JavaScript</text>
+<rect x="60" y="176" width="330" height="30" rx="15" fill="#D4A27F"/>
+<text x="225" y="197" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="15" font-weight="700" fill="#141413" text-anchor="middle" letter-spacing="0">PLANNED · RESULTS PENDING</text>
+<rect x="60" y="230" width="252" height="210" rx="18" fill="#F0EEE6" stroke="#D6D2C4" stroke-width="2"/>
+<text x="186" y="290" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="400" fill="#141413" text-anchor="middle" letter-spacing="0">Same model</text>
+<text x="186" y="332" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">quantized</text>
+<text x="186" y="360" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">text + voice</text>
+<text x="186" y="388" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">same settings</text>
+<path d="M316 335 H332" stroke="#D97757" stroke-width="4" stroke-linecap="round"/><path d="M325 327 L333 335 L325 343" fill="none" stroke="#D97757" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="336" y="230" width="252" height="210" rx="18" fill="#F0EEE6" stroke="#D6D2C4" stroke-width="2"/>
+<text x="462" y="290" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="400" fill="#141413" text-anchor="middle" letter-spacing="0">Two runtimes</text>
+<text x="462" y="332" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">React Native JS</text>
+<text x="462" y="360" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">Rust native</text>
+<text x="462" y="388" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">module</text>
+<path d="M592 335 H608" stroke="#D97757" stroke-width="4" stroke-linecap="round"/><path d="M601 327 L609 335 L601 343" fill="none" stroke="#D97757" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="612" y="230" width="252" height="210" rx="18" fill="#F0EEE6" stroke="#D6D2C4" stroke-width="2"/>
+<text x="738" y="290" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="400" fill="#141413" text-anchor="middle" letter-spacing="0">Two phones</text>
+<text x="738" y="332" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">4 GB RAM</text>
+<text x="738" y="360" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">8 GB RAM</text>
+<text x="738" y="388" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">offline mode</text>
+<path d="M868 335 H884" stroke="#D97757" stroke-width="4" stroke-linecap="round"/><path d="M877 327 L885 335 L877 343" fill="none" stroke="#D97757" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="888" y="230" width="252" height="210" rx="18" fill="#E3DACC" stroke="#D6D2C4" stroke-width="2"/>
+<text x="1014" y="290" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="400" fill="#141413" text-anchor="middle" letter-spacing="0">Sampled</text>
+<text x="1014" y="332" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">every run</text>
+<text x="1014" y="360" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">battery, heat</text>
+<text x="1014" y="388" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="middle" letter-spacing="0">memory</text>
+
+<text x="60" y="500" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="19" font-weight="700" fill="#788C5D" text-anchor="start" letter-spacing="0">Measures:</text>
+<text x="180" y="500" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="19" font-weight="400" fill="#141413" text-anchor="start" letter-spacing="0">latency · memory · throttling · battery · crashes · cost</text>
+<text x="60" y="580" font-family="JetBrains Mono, Consolas, Courier New, monospace" font-size="17" font-weight="400" fill="#5E5D59" text-anchor="start" letter-spacing="0">zubairhussain.xyz/research · methods, data and code published openly</text>
+</svg>

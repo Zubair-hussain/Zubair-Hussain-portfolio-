@@ -83,24 +83,6 @@ export async function generateMetadata({
           alt: post.title,
         },
       ];
-  const translationUrls = post.translations.map((translation) => [
-    translation.lang,
-    translation.url.startsWith("http")
-      ? translation.url
-      : `${siteUrl}${translation.url}`,
-  ]);
-  const englishUrl =
-    post.lang === "en"
-      ? canonical
-      : translationUrls.find(([lang]) => lang === "en")?.[1];
-  const languageAlternates = Object.fromEntries([
-    [post.lang, canonical],
-    ...translationUrls,
-    // hreflang x-default only matters when the article exists in several languages.
-    ...(translationUrls.length > 0 && englishUrl
-      ? [["x-default", englishUrl]]
-      : []),
-  ]);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -111,10 +93,8 @@ export async function generateMetadata({
     creator: PROFILE.name,
     publisher: PROFILE.name,
     category: topics[0],
-    alternates: {
-      canonical,
-      languages: languageAlternates,
-    },
+    // One URL per page: self-referencing canonical only, no hreflang alternates.
+    alternates: { canonical },
     openGraph: {
       type: "article",
       url: canonical,
@@ -223,17 +203,6 @@ export default async function BlogPostPage({ params }: PageProps) {
     keywords: post.seoKeywords.join(", "),
     ...(topics[0] ? { articleSection: topics[0] } : {}),
     ...(timeRequired ? { timeRequired } : {}),
-    ...(post.translations.length
-      ? {
-          workTranslation: post.translations.map((translation) => ({
-            "@type": "BlogPosting",
-            inLanguage: translation.lang,
-            url: translation.url.startsWith("http")
-              ? translation.url
-              : `${siteUrl}${translation.url}`,
-          })),
-        }
-      : {}),
   };
 
   // FAQPage schema from the article's own FAQ section (only when it has one).
@@ -386,7 +355,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <a
                         key={`${translation.lang}-${translation.url}`}
                         href={translation.url}
-                        hrefLang={translation.lang}
                         lang={translation.lang}
                         className="rounded-full border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-mono uppercase text-[hsl(var(--primary))] transition-colors hover:border-[hsl(var(--primary)/0.7)]"
                       >

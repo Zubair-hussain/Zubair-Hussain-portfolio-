@@ -28,8 +28,20 @@ for (const value of sitemapUrls) {
   if (url.protocol !== 'https:') throw new Error(`Non-HTTPS sitemap URL: ${value}`);
   if (url.origin !== siteOrigin) throw new Error(`Off-site sitemap URL: ${value}`);
 
-  const response = await fetch(value, { redirect: 'manual', signal: AbortSignal.timeout(20_000) });
-  if (response.status !== 200) throw new Error(`${value} returned HTTP ${response.status}.`);
+  // Retry brief edge blips (5xx / network errors) so one transient 503 does not
+  // fail a PR. A page that keeps failing, or any 3xx/4xx, still fails.
+  let status = 0;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(value, { redirect: 'manual', signal: AbortSignal.timeout(20_000) });
+      status = response.status;
+    } catch {
+      status = 0;
+    }
+    if (status !== 0 && status < 500) break;
+    if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
+  }
+  if (status !== 200) throw new Error(`${value} returned HTTP ${status} after retries.`);
 }
 
 console.log(`Verified ${sitemapUrls.length} sitemap URLs, canonical HTTPS, and metadata.`);
